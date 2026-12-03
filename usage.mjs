@@ -135,8 +135,15 @@ export function createUsage({ fetchImpl, now, timeoutMs, language = () => "zh" }
         const creditRes = await fetchImpl(`${BASE}/credits`, {
           headers: { accept: "application/json", authorization: `Bearer ${key}` }, signal: readSignal, redirect: "error",
         })
-        if (!creditRes.ok) return { failure: await failureOf(creditRes, key) }
-        const credits = creditsOf(await jsonResponse(creditRes))
+        let credits
+        if (creditRes.ok) {
+          credits = creditsOf(await jsonResponse(creditRes))
+        } else {
+          const failure = await failureOf(creditRes, key)
+          // Live server may not mount /api/v1/credits (HTTP 404 not_found) even when OpenAPI documents it;
+          // fall back to /limits in that case while keeping strict errors for all other failures.
+          if (!(failure.status === 404 && (!failure.code || failure.code === "not_found"))) return { failure }
+        }
         usageOf(body, "zh", credits) // Validate before a response can enter the account cache.
         return { body, credits }
       }, timeoutMs)

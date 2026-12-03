@@ -8,18 +8,19 @@ const paid = { object: "credits", plan: "paid", balance_usd: 10, held_usd: 2, av
 const auth = (key = "synthetic-A") => async () => ({ type: "api", key })
 
 test("free eligibility is independent of zero prices, preserves IDs and both host shapes", async () => {
-  const ids = ["gpt-6-luna", "gemini-3-8-flash", "deepseek-v4-1-flash-1017", "claude-opus-5-5", "unknown"]
+  const freeIds = ["gpt-6-luna", "gemini-3-8-flash", "deepseek-v4-1-flash-1017", "ergo-1-0"]
+  const ids = [...freeIds, "claude-opus-5-5", "unknown"]
   const models = _internal.normalizeModels({ data: ids.map(id => ({ id, display_name: id, pricing: { prompt: "0", completion: "0" } })) })
   for (const map of [_internal.configModels(models), _internal.runtimeModels(models)]) {
     expect(Object.keys(map)).toEqual(ids)
-    expect(Object.values(map).filter(m => m.free).map(m => m.id)).toEqual(ids.slice(0, 3))
+    expect(Object.values(map).filter(m => m.free).map(m => m.id)).toEqual(freeIds)
     for (const id of ids) expect(map[id].name).toBe(id)
   }
   // An explicit boolean from a future catalog overrides the dated policy.
   expect(_internal.normalizeModels({ data: [{ id: "gpt-6-luna", free: false }, { id: "new-free", free: true }] })["gpt-6-luna"].free).toBe(false)
   expect(_internal.normalizeModels({ data: [{ id: "new-free", free: true }] })["new-free"].free).toBe(true)
   const cfg = {}; await _internal.createPlugin().config(cfg)
-  expect(Object.values(cfg.provider.coarena.models).filter(m => m.free).map(m => m.id).sort()).toEqual(ids.slice(0, 3).sort())
+  expect(Object.values(cfg.provider.coarena.models).filter(m => m.free).map(m => m.id).sort()).toEqual([...freeIds].sort())
 })
 
 test("paid credits are a wallet without a daily reset or fabricated usage percentage", () => {
@@ -96,6 +97,34 @@ test("cancelling during credits read aborts the same task without retry", async 
   await ready; ctl.abort()
   expect((await read).signIn).toBe("kept")
   expect(signal.aborted).toBe(true); expect(calls).toBe(2)
+})
+
+test("credits 404 not_found falls back to /limits and resumes credits when endpoint returns 200 after TTL", async () => {
+  let time = 0; let language = "zh"; let creditsOnline = false; let calls = 0
+  const p = _internal.createPlugin({
+    now: () => time,
+    language: () => language,
+    fetchImpl: async (url) => {
+      calls++
+      if (url.endsWith("/limits")) return Response.json(limits)
+      if (!creditsOnline) return Response.json({ error: { code: "not_found", type: "invalid_request_error", message: "There is no Model API endpoint at /api/v1/credits." } }, { status: 404 })
+      return Response.json(paid)
+    },
+  })
+  const first = await p.auth.usage(auth())
+  expect(first.error).toBeUndefined()
+  expect(first.plan).toBe("免费每日额度")
+  expect(first.windows[0]).toMatchObject({ amount: 1.5, limit: 5, used: 30, unit: "USD" })
+  expect(calls).toBe(2)
+  language = "en"; time = 29999
+  const cached = await p.auth.usage(auth())
+  expect(cached.plan).toBe("Free daily allowance")
+  expect(calls).toBe(2)
+  creditsOnline = true; time = 30000
+  const upgraded = await p.auth.usage(auth())
+  expect(upgraded.plan).toBe("Paid credits")
+  expect(upgraded.balance).toBe("$7.50")
+  expect(calls).toBe(4)
 })
 
 test("payment errors keep sign-in, include billing advice and Coarena request id", async () => {

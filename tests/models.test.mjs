@@ -13,7 +13,7 @@ describe("registration and conservative model normalization", () => {
     const cfg = {}
     await plugin.config(cfg)
     expect(cfg.provider.coarena.npm).toBe("@ai-sdk/openai-compatible")
-    expect(Object.keys(cfg.provider.coarena.models).length).toBe(18)
+    expect(Object.keys(cfg.provider.coarena.models).length).toBe(24)
     const custom = { provider: { coarena: { models: { mine: {} } } } }
     const saved = custom.provider.coarena
     await plugin.config(custom)
@@ -40,17 +40,24 @@ describe("registration and conservative model normalization", () => {
     expect(runtime.cost.cache).toEqual({ read: 0, write: 0 })
     expect(config.cost).toEqual({ input: 0, output: 0 })
   })
-  test("capabilities require true, unknown prices and limits stay unknown", () => {
-    const models = normalizeModels(body([row({ capabilities: { vision: "true", tools: false }, context_length: -1, max_input_tokens: "24.8", max_completion_tokens: null, max_tokens: "15.9", pricing: { prompt: "2.5", completion: null } })]))
+  test("capabilities require true, prices convert USD/token to USD/1M, and missing prices or limits stay unknown", () => {
+    const models = normalizeModels(body([row({
+      capabilities: { vision: "true", tools: false }, context_length: -1, max_input_tokens: "24.8", max_completion_tokens: null, max_tokens: "15.9",
+      pricing: { prompt: "0.0000003", completion: null, input_cache_read: "0.0000000126", input_cache_write: "0.00000075" },
+    })]))
+    const cfg = configModels(models)["canonical/model"]
     const m = runtimeModels(models)["canonical/model"]
     expect(m.limit).toEqual({ context: 24, input: 24, output: 15 })
     expect(m.capabilities.input.image).toBe(false)
     expect(m.capabilities.toolcall).toBe(false)
     expect(m.capabilities.reasoning).toBe(false)
-    expect(m.cost.input).toBeUndefined()
+    expect(cfg.cost).toEqual({ input: 0.3, cache_read: 0.0126, cache_write: 0.75 })
+    expect(m.cost).toEqual({ input: 0.3, cache: { read: 0.0126, write: 0.75 } })
+    expect(m.cost.output).toBeUndefined()
     const unknown = normalizeModels(body([{ id: "gpt-unknown" }]))["gpt-unknown"]
     expect(unknown.limit).toEqual({ context: 0, output: 0 })
     expect(unknown.tools).toBe(false)
+    expect(unknown.cost).toEqual({})
   })
   test("retired and expired rows are omitted; deprecated and unknown lifecycle remain", () => {
     const models = normalizeModels(body([

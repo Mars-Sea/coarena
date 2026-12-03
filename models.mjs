@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs"
 const freeModels = new Set(JSON.parse(readFileSync(new URL("./free-tier.json", import.meta.url), "utf8")).models)
 
 const tokenOf = (v) => { const n = numberOf(v); return n === undefined ? undefined : Math.trunc(n) }
+const pricePerMillion = (v) => { const n = numberOf(v); return n === undefined ? undefined : Number((n * 1_000_000).toPrecision(12)) }
 const modalities = (image = false) => ({ text: true, image, audio: false, video: false, pdf: false })
 
 export function normalizeModels(body, now = Date.now()) {
@@ -22,10 +23,16 @@ export function normalizeModels(body, now = Date.now()) {
     const caps = record(m.capabilities)
     const input = tokenOf(m.max_input_tokens)
     const cost = {}
-    // Only a known zero has a unit-independent meaning. Nonzero price units
-    // and cache prices are not specified by the current public API.
-    if (numberOf(m.pricing?.prompt) === 0) cost.input = 0
-    if (numberOf(m.pricing?.completion) === 0) cost.output = 0
+    // OpenAPI Round 22 defines pricing in USD per token (OpenRouter key names).
+    // Convert to USD per 1M tokens for Magpie and OpenCode host cost fields.
+    const promptPrice = pricePerMillion(m.pricing?.prompt)
+    const completionPrice = pricePerMillion(m.pricing?.completion)
+    const cacheReadPrice = pricePerMillion(m.pricing?.input_cache_read)
+    const cacheWritePrice = pricePerMillion(m.pricing?.input_cache_write)
+    if (promptPrice !== undefined) cost.input = promptPrice
+    if (completionPrice !== undefined) cost.output = completionPrice
+    if (cacheReadPrice !== undefined) cost.cache_read = cacheReadPrice
+    if (cacheWritePrice !== undefined) cost.cache_write = cacheWritePrice
     const release = isoOf(m.created_at)
     entries.set(m.id, {
       id: m.id,
@@ -59,11 +66,12 @@ export function toConfigModel(m) {
 }
 
 export function toRuntimeModel(m) {
+  const { cache_read, cache_write, ...baseCost } = m.cost
   return {
     id: m.id, name: m.name, providerID: "coarena", status: m.status, free: m.free === true,
     api: { id: m.id, url: BASE, npm: SDK }, headers: {}, options: {},
     limit: { ...m.limit },
-    cost: { ...m.cost, cache: { read: 0, write: 0 } }, // host unknown-price defaults
+    cost: { ...baseCost, cache: { read: cache_read ?? 0, write: cache_write ?? 0 } }, // host unknown-price defaults
     capabilities: {
       temperature: false, reasoning: m.reasoning, attachment: m.image, toolcall: m.tools,
       input: modalities(m.image), output: modalities(), interleaved: false,

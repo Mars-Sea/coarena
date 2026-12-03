@@ -2,6 +2,14 @@
 
 调研日期 2026-11-14。优先级：最新官方 API / 宿主行为 > 此文档 > 静态快照。公开模型接口已实际读取，受保护接口尚未使用真实 Key 验证。
 
+## 2026-12-03 线上接口与目录更新
+
+当前实现以本节补充并覆盖下文的对应细节：
+
+- 公开目录 `GET /api/v1/models` 更新为 **24 模型**、`has_more:false`；归档见 `reference/coarena/2026-12-03/models.json`，契约摘录见 `reference/coarena/2026-12-03/contracts.json`。下线 6 个 Claude 模型，新增 12 个模型，并更新各模型 context/output 限额。
+- OpenAPI Round 22 明确 `pricing` 单位为 **USD / token**（`prompt`、`completion`、`input_cache_read`、`input_cache_write`、`input_cache_write_1h`、`overrides`）。本插件将 `prompt` / `completion` / `input_cache_read` / `input_cache_write` 换算为宿主所需的 **USD / 1M tokens**（`toConfigModel` 保留 `cache_read` / `cache_write`，`toRuntimeModel` 映射到 `cost.cache.read` / `cost.cache.write`）。公开目录仍不提供 `free` 布尔字段，`free-tier.json` 更新为用户 2026-12-03 核对的四款免费模型：`gpt-6-luna`、`gemini-3-8-flash`、`deepseek-v4-1-flash-1017`、`ergo-1-0`。
+- 实测线上 `GET /api/v1/credits` 返回 `HTTP 404 (not_found): There is no Model API endpoint at /api/v1/credits`（尽管 OpenAPI 仍列出了该路由），而 `/api/v1/limits` 路由正常存在。`auth.usage` 在 `/credits` 返回 `404` 且错误码为空或 `not_found` 时回退为仅用 `/limits` 渲染每日额度，并在 `/credits` 恢复返回 200 后自动重新启用 credits 套餐展示；其他状态码（401/403/429/5xx）与非法 200 响应仍严格报错，不掩盖错误或误判套餐。
+
 ## 2026-11-16 规则更新
 
 当前实现以本节覆盖下文 2026-11-14 的历史契约：

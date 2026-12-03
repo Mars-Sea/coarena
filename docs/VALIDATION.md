@@ -1,5 +1,16 @@
 # 实施验证报告
 
+## 2026-12-03 `/credits` 404 回退与 Round 22 模型目录更新（未发布本地工作区）
+
+本节记录针对线上 `GET /api/v1/credits` 返回 `HTTP 404 (not_found)` 及 `GET /api/v1/models`（Round 22）变更的离线修复与验证；尚未执行 npm 发布或真实 Key 端到端验收。
+
+- 环境：Bun 1.4.4、Node v24.22.3、npm 12.2.2。
+- 线上公开核对（无真实 Key）：`GET https://coarena.ai/api/v1/models` 返回 HTTP 200、24 模型、`has_more:false`；`GET https://coarena.ai/api/openapi.json` 返回 HTTP 200（`info.version: 2026-11-02`，`/api/v1/models` 已更新为 Round 22 USD/token 价格契约）；无真实 Key 探测 `/api/v1/limits`、`/api/v1/key`、`/api/v1/usage` 均返回 `401 invalid_api_key`，而 `/api/v1/credits` 返回 `404 not_found`（`There is no Model API endpoint at /api/v1/credits`）。
+- `bun test`：**84 pass，0 fail，7 个测试文件**（新增 `/credits` 404 `not_found` 回退至 `/limits` 与 TTL 到期后自动恢复 credits 读取的回归测试，并更新 24 模型 bootstrap 数量与 USD/token → USD/1M tokens 价格换算断言；SDK 本地回环测试提升权限后通过，不访问真实服务）。
+- `bun run check`、`npm run check:node`、`npm run check:package`、`npm pack --dry-run` 全部通过：**13 个打包文件**，无生产依赖，离线无 `node_modules` 解包双入口 / 图标 / 语言均正常。
+- `bun run bootstrap` 从 `docs/reference/coarena/2026-12-03/models.json` 生成 **24 模型** `models.bootstrap.json`（其中 4 个免费模型：`gpt-6-luna`、`gemini-3-8-flash`、`deepseek-v4-1-flash-1017`、`ergo-1-0`）；`docs/reference/SHA256SUMS` 全部 19 个归档文件校验通过。
+- 未验证项：真实 Key 下的 Magpie 额度卡片与免费徽标实机重载、付费账号实测、真实模型推理及 OpenCode 实机加载仍未验收。
+
 ## 2026-11-16 新免费规则更新（0.1.2）
 
 本次版本 `coarena@0.1.2` 已经 GitHub OIDC 发布，npm latest=0.1.2；实际公开 tarball 的 13 个文件与发布源码逐字节一致，双入口与免费标签的离线解包检查通过。GitHub / npm 发布结果见 DISTRIBUTION.md。下文 2026-11-14 是原发布记录，本节为最新增量验收。

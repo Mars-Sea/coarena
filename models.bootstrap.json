@@ -1,173 +1,17 @@
 {
   "source": "https://coarena.ai/api/v1/models",
-  "capturedAt": "2026-11-16",
+  "capturedAt": "2026-12-03",
   "notice": "Public API metadata; rights remain with the original rights holders. This is a dated fallback, not a live catalog.",
   "models": {
-    "claude-fable-5": {
-      "id": "claude-fable-5",
-      "free": false,
-      "name": "Claude Fable 5",
-      "status": "active",
-      "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
-      },
-      "image": true,
-      "tools": true,
-      "reasoning": true,
-      "efforts": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "release_date": "2026-09-21"
-    },
-    "claude-fable-5-1": {
-      "id": "claude-fable-5-1",
-      "free": false,
-      "name": "Claude Fable 5.1",
-      "status": "active",
-      "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
-      },
-      "image": true,
-      "tools": true,
-      "reasoning": true,
-      "efforts": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "release_date": "2026-09-21"
-    },
-    "claude-fable-5-2": {
-      "id": "claude-fable-5-2",
-      "free": false,
-      "name": "Claude Fable 5.2",
-      "status": "active",
-      "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
-      },
-      "image": true,
-      "tools": true,
-      "reasoning": true,
-      "efforts": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "release_date": "2026-11-09"
-    },
-    "claude-haiku-5-5": {
-      "id": "claude-haiku-5-5",
-      "free": false,
-      "name": "Claude Haiku 5.5",
-      "status": "active",
-      "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
-      },
-      "image": true,
-      "tools": true,
-      "reasoning": true,
-      "efforts": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "release_date": "2026-10-21"
-    },
-    "claude-opus-5-5": {
-      "id": "claude-opus-5-5",
-      "free": false,
-      "name": "Claude Opus 5.5",
-      "status": "active",
-      "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
-      },
-      "image": true,
-      "tools": true,
-      "reasoning": true,
-      "efforts": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "release_date": "2026-09-22"
-    },
-    "claude-sonnet-5-5": {
-      "id": "claude-sonnet-5-5",
-      "free": false,
-      "name": "Claude Sonnet 5.5",
-      "status": "active",
-      "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
-      },
-      "image": true,
-      "tools": true,
-      "reasoning": true,
-      "efforts": [
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max"
-      ],
-      "cost": {
-        "input": 0,
-        "output": 0
-      },
-      "release_date": "2026-09-29"
-    },
     "deepseek-v4-1-flash-1017": {
       "id": "deepseek-v4-1-flash-1017",
       "free": true,
       "name": "DeepSeek V4.1 Flash 1017",
       "status": "active",
       "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
+        "context": 1000000,
+        "input": 1000000,
+        "output": 128000
       },
       "image": true,
       "tools": true,
@@ -178,10 +22,31 @@
         "max"
       ],
       "cost": {
-        "input": 0,
-        "output": 0
+        "input": 0.18,
+        "output": 0.72
       },
       "release_date": "2026-11-05"
+    },
+    "ergo-1-0": {
+      "id": "ergo-1-0",
+      "free": true,
+      "name": "Ergo 1.0",
+      "status": "active",
+      "limit": {
+        "context": 1000000,
+        "input": 1000000,
+        "output": 131072
+      },
+      "image": false,
+      "tools": true,
+      "reasoning": false,
+      "efforts": [],
+      "cost": {
+        "input": 0.6,
+        "output": 1.8,
+        "cache_write": 0.75
+      },
+      "release_date": "2026-12-02"
     },
     "gemini-3-8-flash": {
       "id": "gemini-3-8-flash",
@@ -189,9 +54,9 @@
       "name": "Gemini 3.8 Flash",
       "status": "active",
       "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
+        "context": 1048576,
+        "input": 1048576,
+        "output": 65536
       },
       "image": true,
       "tools": true,
@@ -203,8 +68,8 @@
         "max"
       ],
       "cost": {
-        "input": 0,
-        "output": 0
+        "input": 0.45,
+        "output": 2.25
       },
       "release_date": "2026-09-21"
     },
@@ -214,9 +79,9 @@
       "name": "Gemini 4 Argon",
       "status": "active",
       "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
+        "context": 1048576,
+        "input": 1048576,
+        "output": 32000
       },
       "image": true,
       "tools": true,
@@ -228,8 +93,8 @@
         "max"
       ],
       "cost": {
-        "input": 0,
-        "output": 0
+        "input": 2.4,
+        "output": 12
       },
       "release_date": "2026-10-22"
     },
@@ -239,9 +104,9 @@
       "name": "Gemini 4 Carbon",
       "status": "active",
       "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
+        "context": 1048576,
+        "input": 1048576,
+        "output": 32000
       },
       "image": true,
       "tools": true,
@@ -253,8 +118,8 @@
         "max"
       ],
       "cost": {
-        "input": 0,
-        "output": 0
+        "input": 2.4,
+        "output": 12
       },
       "release_date": "2026-11-10"
     },
@@ -264,9 +129,9 @@
       "name": "GPT-6.1 Sol",
       "status": "active",
       "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
+        "context": 1050000,
+        "input": 922000,
+        "output": 128000
       },
       "image": true,
       "tools": true,
@@ -278,8 +143,8 @@
         "xhigh"
       ],
       "cost": {
-        "input": 0,
-        "output": 0
+        "input": 1.2,
+        "output": 6
       },
       "release_date": "2026-09-29"
     },
@@ -289,9 +154,9 @@
       "name": "GPT-6.1 Terra",
       "status": "active",
       "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
+        "context": 1050000,
+        "input": 922000,
+        "output": 128000
       },
       "image": true,
       "tools": true,
@@ -304,10 +169,62 @@
         "xhigh"
       ],
       "cost": {
-        "input": 0,
-        "output": 0
+        "input": 0.6,
+        "output": 3
       },
       "release_date": "2026-10-26"
+    },
+    "gpt-6-2-astra": {
+      "id": "gpt-6-2-astra",
+      "free": false,
+      "name": "GPT-6.2 Astra",
+      "status": "active",
+      "limit": {
+        "context": 1050000,
+        "input": 922000,
+        "output": 128000
+      },
+      "image": true,
+      "tools": true,
+      "reasoning": true,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "cost": {
+        "input": 4.8,
+        "output": 24
+      },
+      "release_date": "2026-11-17"
+    },
+    "gpt-6-2-sol": {
+      "id": "gpt-6-2-sol",
+      "free": false,
+      "name": "GPT-6.2 Sol",
+      "status": "active",
+      "limit": {
+        "context": 1050000,
+        "input": 922000,
+        "output": 128000
+      },
+      "image": true,
+      "tools": true,
+      "reasoning": true,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "cost": {
+        "input": 1.2,
+        "output": 6
+      },
+      "release_date": "2026-11-17"
     },
     "gpt-6-astra": {
       "id": "gpt-6-astra",
@@ -315,9 +232,9 @@
       "name": "GPT-6 Astra",
       "status": "active",
       "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
+        "context": 1050000,
+        "input": 922000,
+        "output": 128000
       },
       "image": true,
       "tools": true,
@@ -329,8 +246,8 @@
         "xhigh"
       ],
       "cost": {
-        "input": 0,
-        "output": 0
+        "input": 6,
+        "output": 30
       },
       "release_date": "2026-09-21"
     },
@@ -340,9 +257,9 @@
       "name": "GPT-6 Luna",
       "status": "active",
       "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
+        "context": 1050000,
+        "input": 922000,
+        "output": 128000
       },
       "image": true,
       "tools": true,
@@ -355,8 +272,8 @@
         "xhigh"
       ],
       "cost": {
-        "input": 0,
-        "output": 0
+        "input": 0.06,
+        "output": 0.3
       },
       "release_date": "2026-09-29"
     },
@@ -366,9 +283,9 @@
       "name": "Grok 4.7",
       "status": "active",
       "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
+        "context": 500000,
+        "input": 500000,
+        "output": 131072
       },
       "image": true,
       "tools": true,
@@ -380,8 +297,9 @@
         "xhigh"
       ],
       "cost": {
-        "input": 0,
-        "output": 0
+        "input": 1.2,
+        "output": 3.6,
+        "cache_read": 0.3
       },
       "release_date": "2026-09-21"
     },
@@ -391,9 +309,9 @@
       "name": "Hy4",
       "status": "active",
       "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
+        "context": 1048576,
+        "input": 1048576,
+        "output": 65536
       },
       "image": true,
       "tools": true,
@@ -404,10 +322,52 @@
         "high"
       ],
       "cost": {
-        "input": 0,
-        "output": 0
+        "input": 0.2502,
+        "output": 0.7503,
+        "cache_read": 0.0126
       },
       "release_date": "2026-11-05"
+    },
+    "kimi-k2-5": {
+      "id": "kimi-k2-5",
+      "free": false,
+      "name": "Kimi K2.5",
+      "status": "active",
+      "limit": {
+        "context": 256000,
+        "input": 256000,
+        "output": 16000
+      },
+      "image": true,
+      "tools": true,
+      "reasoning": false,
+      "efforts": [],
+      "cost": {
+        "input": 0.36,
+        "output": 1.8
+      },
+      "release_date": "2026-11-24"
+    },
+    "kimi-k3": {
+      "id": "kimi-k3",
+      "free": false,
+      "name": "Kimi K3",
+      "status": "active",
+      "limit": {
+        "context": 1000000,
+        "input": 1000000,
+        "output": 128000
+      },
+      "image": true,
+      "tools": true,
+      "reasoning": true,
+      "efforts": [],
+      "cost": {
+        "input": 1.8,
+        "output": 9,
+        "cache_write": 2.25
+      },
+      "release_date": "2026-09-21"
     },
     "kimi-k3-1-pro": {
       "id": "kimi-k3-1-pro",
@@ -415,9 +375,9 @@
       "name": "Kimi K3.1 Pro",
       "status": "active",
       "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
+        "context": 1000000,
+        "input": 1000000,
+        "output": 131072
       },
       "image": true,
       "tools": true,
@@ -427,8 +387,8 @@
         "high"
       ],
       "cost": {
-        "input": 0,
-        "output": 0
+        "input": 1.2,
+        "output": 6
       },
       "release_date": "2026-10-24"
     },
@@ -438,9 +398,9 @@
       "name": "MiMo V2.6 Pro",
       "status": "active",
       "limit": {
-        "context": 128000,
-        "input": 128000,
-        "output": 16384
+        "context": 1048576,
+        "input": 1048576,
+        "output": 131072
       },
       "image": true,
       "tools": true,
@@ -451,10 +411,154 @@
         "high"
       ],
       "cost": {
-        "input": 0,
-        "output": 0
+        "input": 0.261,
+        "output": 0.522,
+        "cache_read": 0.00216
       },
       "release_date": "2026-10-02"
+    },
+    "ministral-3-14b": {
+      "id": "ministral-3-14b",
+      "free": false,
+      "name": "Ministral 3 14B",
+      "status": "active",
+      "limit": {
+        "context": 128000,
+        "input": 128000,
+        "output": 8000
+      },
+      "image": true,
+      "tools": true,
+      "reasoning": false,
+      "efforts": [],
+      "cost": {
+        "input": 0.12,
+        "output": 0.12
+      },
+      "release_date": "2026-11-24"
+    },
+    "ministral-3-3b": {
+      "id": "ministral-3-3b",
+      "free": false,
+      "name": "Ministral 3 3B",
+      "status": "active",
+      "limit": {
+        "context": 128000,
+        "input": 128000,
+        "output": 8000
+      },
+      "image": true,
+      "tools": true,
+      "reasoning": false,
+      "efforts": [],
+      "cost": {
+        "input": 0.06,
+        "output": 0.06
+      },
+      "release_date": "2026-11-24"
+    },
+    "ministral-3-8b": {
+      "id": "ministral-3-8b",
+      "free": false,
+      "name": "Ministral 3 8B",
+      "status": "active",
+      "limit": {
+        "context": 128000,
+        "input": 128000,
+        "output": 8000
+      },
+      "image": true,
+      "tools": true,
+      "reasoning": false,
+      "efforts": [],
+      "cost": {
+        "input": 0.09,
+        "output": 0.09
+      },
+      "release_date": "2026-11-24"
+    },
+    "mistral-large-3": {
+      "id": "mistral-large-3",
+      "free": false,
+      "name": "Mistral Large 3",
+      "status": "active",
+      "limit": {
+        "context": 256000,
+        "input": 256000,
+        "output": 32000
+      },
+      "image": true,
+      "tools": true,
+      "reasoning": false,
+      "efforts": [],
+      "cost": {
+        "input": 0.3,
+        "output": 0.9
+      },
+      "release_date": "2026-11-24"
+    },
+    "nova-2-lite": {
+      "id": "nova-2-lite",
+      "free": false,
+      "name": "Nova 2 Lite",
+      "status": "active",
+      "limit": {
+        "context": 1000000,
+        "input": 1000000,
+        "output": 64000
+      },
+      "image": true,
+      "tools": true,
+      "reasoning": false,
+      "efforts": [],
+      "cost": {
+        "input": 0.18,
+        "output": 1.5,
+        "cache_write": 0
+      },
+      "release_date": "2026-11-24"
+    },
+    "nova-lite": {
+      "id": "nova-lite",
+      "free": false,
+      "name": "Nova Lite",
+      "status": "active",
+      "limit": {
+        "context": 300000,
+        "input": 300000,
+        "output": 10000
+      },
+      "image": true,
+      "tools": true,
+      "reasoning": false,
+      "efforts": [],
+      "cost": {
+        "input": 0.036,
+        "output": 0.144,
+        "cache_write": 0
+      },
+      "release_date": "2026-11-24"
+    },
+    "nova-pro": {
+      "id": "nova-pro",
+      "free": false,
+      "name": "Nova Pro",
+      "status": "active",
+      "limit": {
+        "context": 300000,
+        "input": 300000,
+        "output": 10000
+      },
+      "image": true,
+      "tools": true,
+      "reasoning": false,
+      "efforts": [],
+      "cost": {
+        "input": 0.48,
+        "output": 1.92,
+        "cache_write": 0
+      },
+      "release_date": "2026-11-24"
     }
   }
 }

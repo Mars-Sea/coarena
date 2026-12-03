@@ -131,3 +131,9 @@ River是API Key与简单provider最接近的完整工程样本；不是Coarena�
 - 官网 docs 仍写 22 模型、30 RPM；当前账号 How it's free 为 10 RPM、2 并发并明确每日 allowance。差异影响：目录数量和速率不能硬编码；免费仍有每日限制，credits 才无每日金额上限。宿主本次 UI 显示每日 1 USD 和 10 RPM，但不作为所有账号的默认值，不保存真实受保护响应。
 - OpenAPI credits 成功对象在顶层，plan 为 free/paid/suspended，包含 balance_usd/held_usd/available_usd/free_daily_usd，支持任一 inference scope。更新 usage 读取源和套餐语义；不调用充值、自动充值、提额、反馈或推理，不新增协议。
 - 重新下载 [Magpie host.js](https://raw.githubusercontent.com/yetone/magpie/master/internal/plugin/host.js)，模型列表透传 `free:m.free===true`；usage 支持无总额钱包的窗口 balance。运行中 Magpie 0.1.4282 已按本地目录加载本仓库，经 off/on 重载后在 Coarena 设置页确认原生徽标及“只选免费”。没有修改旁边仓库或宿主源码。
+
+## 2026-12-03 线上 `/credits` 404 与 Round 22 目录更新
+
+- 公开 GET `https://coarena.ai/api/v1/models`（HTTP 200，24 模型，`has_more:false`）与 `https://coarena.ai/api/openapi.json`（HTTP 200，`info.version:2026-11-02`）；旧归档不改，新增 `reference/coarena/2026-12-03/models.json` 与 `contracts.json`，并增补 `SHA256SUMS`。
+- 无真实 Key 探测 `https://coarena.ai/api/v1/limits`、`key`、`usage` 均到达鉴权层返回 `401 invalid_api_key`，而 `https://coarena.ai/api/v1/credits` 返回 `404 not_found`（`There is no Model API endpoint at /api/v1/credits`），与用户在 Magpie 额度卡片看到的报错完全一致。尽管 OpenAPI 仍记录 `/api/v1/credits`，以真实线上服务行为为准。
+- 影响与调整：`usage.mjs` 对 `/credits` 的 `404 (not_found)` 优雅回退至 `/limits` 展示，其他错误与非法 200 仍严格报错；`models.mjs` 按 OpenAPI Round 22 明确的 USD/token 单位将 `pricing` 换算为 USD/1M tokens；按用户 2026-12-03 确认将 `ergo-1-0` 加入 `free-tier.json`（共 4 个免费模型）；重建 24 模型的 `models.bootstrap.json`。未读取真实凭据，未执行推理或发布操作。
